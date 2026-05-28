@@ -1,0 +1,45 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: ai-slack-workflow-agent-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+  app:
+    build: .
+    container_name: ai-slack-workflow-agent-app
+    command: ["node", "dist/src/server.js"]
+    env_file:
+      - .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3002
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "127.0.0.1:3002:3002"
+    depends_on:
+      - redis
+    restart: unless-stopped
+    profiles:
+      - app
+
+  worker:
+    build: .
+    container_name: ai-slack-workflow-agent-worker
+    command: ["node", "dist/src/worker.js"]
+    env_file:
+      - .env
+    environment:
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      - redis
+    restart: unless-stopped
+    profiles:
+      - app
+
+volumes:
+  redis_data:

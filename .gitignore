@@ -1,0 +1,40 @@
+﻿# Dependencies
+node_modules/
+
+# Build
+dist/
+build/
+coverage/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Runtime storage
+storage/
+data/
+tmp/
+temp/
+
+# Generated files
+generated/
+uploads/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# PM2
+.pm2/
+dump.pm2
